@@ -1,0 +1,40 @@
+import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import store from './store';
+import Header from './layout/Header';
+import Footer from './layout/Footer';
+import PageContent from './layout/PageContent';
+import HomePage from './pages/HomePage';
+import ShopPage from './pages/ShopPage';
+import ProductDetailPage from './pages/ProductDetailPage';
+import LoginPage from './pages/LoginPage';
+import CartPage from './pages/CartPage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+
+export default function App() {
+  return (
+    <Provider store={store}>
+      <Router>
+        <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', fontFamily: 'Montserrat, sans-serif' }}>
+          <Header />
+          <PageContent>
+            <Switch>
+              <Route exact path="/" component={HomePage} />
+              <Route path="/shop" component={ShopPage} />
+              <Route path="/product/:id" component={ProductDetailPage} />
+              <Route path="/cart" component={CartPage} />
+              <Route path="/login" component={LoginPage} />
+              <Route path="/about" component={AboutPage} />
+              <Route path="/contact" component={ContactPage} />
+            </Switch>
+          </PageContent>
+          <Footer />
+        </div>
+        <ToastContainer position="bottom-right" theme="colored" />
+      </Router>
+    </Provider>
+  );
+}
